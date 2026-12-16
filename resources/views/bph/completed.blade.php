@@ -11,7 +11,7 @@
             ->whereRaw('LOWER(TRIM(status)) = ?', ['completed']);
         \App\Services\JobCountsScope::applyJobBphAssignment($bphQ);
         \App\Services\JobCountsScope::applyJobBphBranchVerticalScope($bphQ);
-        $rows = $bphQ->orderByDesc('created_at')->limit(300)->get();
+        $rows = $bphQ->orderByDesc('created_at')->get();
     @endphp
     <div class="flex max-w-full flex-col pb-0">
         <div class="mb-5 flex flex-wrap items-start justify-between gap-3">

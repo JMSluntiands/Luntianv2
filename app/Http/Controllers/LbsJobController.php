@@ -1394,7 +1394,7 @@ class LbsJobController extends Controller
 
     public function efficientLivingCompleted()
     {
-        $jobs = $this->queryEfficientLivingJobsByStatus('Completed', 500);
+        $jobs = $this->queryEfficientLivingJobsByStatus('Completed', null);
         $priorityColors = Priority::query()->whereNotNull('name')->pluck('color', 'name')->toArray();
         $filterBuilders = ClientAccount::query()
             ->whereNotNull('client_account_name')
@@ -1544,7 +1544,7 @@ class LbsJobController extends Controller
 
     public function luntianCompleted()
     {
-        $jobs = $this->queryLuntianJobsByStatus('Completed', 500);
+        $jobs = $this->queryLuntianJobsByStatus('Completed', null);
         $priorityColors = Priority::query()->whereNotNull('name')->pluck('color', 'name')->toArray();
         $filterBuilders = ClientAccount::query()
             ->whereNotNull('client_account_name')
@@ -1678,7 +1678,7 @@ class LbsJobController extends Controller
         return $this->renderJobDetailView($job, 'luntian.list', 'luntian');
     }
 
-    private function queryEfficientLivingJobsByStatus(string $status, int $limit = 200)
+    private function queryEfficientLivingJobsByStatus(string $status, ?int $limit = 200)
     {
         if (JobCountsScope::branchBlocksEfficientLivingList()) {
             return collect();
@@ -1713,11 +1713,11 @@ class LbsJobController extends Controller
             )
             ->orderByDesc($status === 'Completed' ? 'j.completion_date' : 'j.log_date')
             ->when($status === 'Completed', fn ($q) => $q->orderByDesc('j.log_date'))
-            ->limit($limit)
+            ->when($limit !== null, fn ($q) => $q->limit($limit))
             ->get();
     }
 
-    private function queryLuntianJobsByStatus(string $status, int $limit = 200)
+    private function queryLuntianJobsByStatus(string $status, ?int $limit = 200)
     {
         if (JobCountsScope::branchBlocksLuntianList()) {
             return collect();
@@ -1752,7 +1752,7 @@ class LbsJobController extends Controller
             )
             ->orderByDesc($status === 'Completed' ? 'j.completion_date' : 'j.log_date')
             ->when($status === 'Completed', fn ($q) => $q->orderByDesc('j.log_date'))
-            ->limit($limit)
+            ->when($limit !== null, fn ($q) => $q->limit($limit))
             ->get();
     }
 
@@ -1861,7 +1861,6 @@ class LbsJobController extends Controller
                 )
                 ->orderByDesc('j.completion_date')
                 ->orderByDesc('j.log_date')
-                ->limit(500)
                 ->get();
         }
 

@@ -257,7 +257,8 @@ $(function () {
       var rowDate = String($row.attr('data-log-date-key') || '').trim();
       var rowBuilder = String($row.attr('data-builder') || '').trim().toLowerCase();
       var rowPriority = String($row.attr('data-priority') || '').trim().toLowerCase();
-      var rowRangeDate = String($row.attr('data-completion-date-key') || rowDate).trim();
+      // Completion Date Range uses completion date only (no log-date fallback).
+      var rowRangeDate = String($row.attr('data-completion-date-key') || '').trim();
 
       var matchSearch = !q || text.indexOf(q) !== -1;
       var matchDate = !filterDate || rowDate === filterDate;
