@@ -71,7 +71,7 @@
                                     </div>
                                 </td>
                                 <td class="border-b border-slate-200 px-4 py-3 align-middle text-slate-800 dark:border-slate-700 dark:text-slate-200" data-label="Log Date" data-sort="{{ $job->log_date }}">{{ $logFormatted }}</td>
-                                <td class="border-b border-slate-200 px-4 py-3 align-middle text-slate-800 dark:border-slate-700 dark:text-slate-200" data-label="Job Reference">{{ $job->job_reference_no ?? $job->reference ?? '—' }}</td>
+                                <td class="border-b border-slate-200 px-4 py-3 align-middle text-slate-800 dark:border-slate-700 dark:text-slate-200" data-label="Job Reference">{{ $job->job_reference_no ?? $job->client_reference_no ?? $job->reference ?? '—' }}</td>
                                 <td class="border-b border-slate-200 px-4 py-3 align-middle text-slate-800 dark:border-slate-700 dark:text-slate-200" data-label="To">{{ $toEmail }}</td>
                                 <td class="border-b border-slate-200 px-4 py-3 align-middle dark:border-slate-700" data-label="Email Format">
                                     <button type="button" class="rounded-lg border border-slate-300 bg-slate-100 px-3 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-200 dark:border-slate-600 dark:bg-slate-700 dark:text-slate-200 dark:hover:bg-slate-600" data-preview-job="{{ $job->job_id }}" title="Preview email" aria-label="Preview email">Preview</button>

@@ -163,7 +163,7 @@
                                 @php
                                     $tableReference = $listModule === 'luntian'
                                         ? \App\Support\JobReference::luntianDisplay($job->job_reference_no ?? null, $job->reference ?? null)
-                                        : ($job->job_reference_no ?? $job->reference ?? '—');
+                                        : ($job->job_reference_no ?? $job->client_reference_no ?? $job->reference ?? '—');
                                     $clientRefDisplay = trim((string) ($job->client_reference_no ?? ''));
                                 @endphp
                                 <td class="lbs-td border-b border-slate-200 px-4 py-3 align-middle text-slate-800 dark:border-slate-700 dark:text-slate-200" data-label="Reference" data-sort="{{ $tableReference }}" title="{{ $tableReference }}">{{ $tableReference }}</td>
@@ -194,7 +194,7 @@
                                         'statusFg' => $statusFg,
                                         'statusOptions' => $statusOptions,
                                         'canEditStatus' => $canEditStatus,
-                                        'reference' => $job->job_reference_no ?? $job->reference ?? '',
+                                        'reference' => $job->job_reference_no ?? $job->client_reference_no ?? $job->reference ?? '',
                                     ])
                                 </td>
                                 <td class="lbs-td lbs-td-due border-b border-slate-200 px-4 py-3 align-middle text-slate-800 dark:border-slate-700 dark:text-slate-200" data-label="Due Date" data-sort="{{ $due ? $due->format('Y-m-d H:i:s') : '' }}" data-overdue="{{ $isOverdue ? '1' : '0' }}">
